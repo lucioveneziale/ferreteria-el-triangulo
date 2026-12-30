@@ -1,0 +1,9 @@
+# listas de precios: nunca se suben
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.csv
+*.ods
+Thumbs.db
+desktop.ini

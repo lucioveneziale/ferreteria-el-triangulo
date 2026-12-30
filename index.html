@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<!-- connect-src 'none': la página no puede mandar los precios a ningún lado -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#ffc60a">
+<title>Ferretería El Triángulo</title>
+<link rel="icon" href="icono.svg?v=4" type="image/svg+xml">
+<link rel="preload" href="montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=4">
+</head>
+<body>
+<header><div class="ancho barra">
+  <div class="marca"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 4 29.5 27.5h-27z" fill="#141414" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M16 14.5 21.5 24h-11z" fill="#ffc60a"/></svg>Ferretería El Triángulo</div>
+  <nav aria-label="Secciones">
+    <button type="button" id="ir-buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="trazo"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar precio</button>
+    <button type="button" id="ir-listas"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="trazo"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Mis Excel <span id="cant-listas"></span></button>
+  </nav>
+</div></header>
+
+<main class="ancho">
+  <noscript><p class="aviso error">Esta página necesita JavaScript activado.</p></noscript>
+
+  <section id="vista-buscar" hidden>
+    <h1><label for="q">¿Qué producto buscás?</label></h1>
+    <div class="campo">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="trazo"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Escribí acá, por ejemplo: caño 1/2">
+      <button type="button" id="limpiar" hidden>Borrar</button>
+    </div>
+    <div class="bajo-campo">
+      <p id="resumen" role="status"></p>
+      <div id="caja-filtro" hidden><label for="filtro">Buscar en</label> <select id="filtro"></select></div>
+    </div>
+    <div id="sugerencias" hidden><p>O tocá una de estas palabras:</p><div id="palabras"></div></div>
+    <ul id="resultados"></ul>
+    <button type="button" id="mas" class="boton claro" hidden>Ver más resultados</button>
+  </section>
+
+  <section id="vista-listas" hidden>
+    <h1 id="titulo-listas">Mis Excel</h1>
+    <div id="avisos" role="status"></div>
+    <div class="columnas">
+      <div class="lado">
+        <div id="zona">
+          <svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true" class="trazo"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <h2 id="titulo-zona">Arrastrá tus Excel hasta acá</h2>
+          <p>Podés traer varios juntos. O si preferís:</p>
+          <button type="button" id="elegir" class="boton">Elegir archivos</button>
+          <input id="archivos" type="file" multiple hidden accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods">
+        </div>
+        <ol class="pasos">
+          <li><b>Cargá tus Excel</b> Se hace una sola vez. Quedan guardados en este equipo.</li>
+          <li><b>Escribí el producto</b> Busca en todas las listas a la vez.</li>
+          <li><b>Mirá el precio</b> Ya viene con el 90% sumado y dice de qué lista es.</li>
+        </ol>
+        <p class="nota">Tus Excel no se suben a internet: quedan solo en este equipo.</p>
+      </div>
+      <div id="listas" class="carpeta"></div>
+    </div>
+  </section>
+</main>
+
+<div id="soltar" hidden>Soltá los Excel para cargarlos</div>
+
+<script src="comun.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
